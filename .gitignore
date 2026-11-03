@@ -1,0 +1,5 @@
+/vendor/
+/writable/logs/*
+/writable/debugbar/*
+/writable/session/*
+.env
