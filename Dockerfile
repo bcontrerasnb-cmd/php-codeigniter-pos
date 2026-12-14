@@ -1,13 +1,11 @@
 FROM php:8.2-apache
 
+COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+
 RUN apt-get update && apt-get install -y \
-    libicu-dev \
-    libonig-dev \
-    libsqlite3-dev \
-    libzip-dev \
     unzip \
     git \
-    && docker-php-ext-install intl mbstring pdo_sqlite sqlite3 zip \
+    && install-php-extensions intl zip \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
